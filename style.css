@@ -223,21 +223,18 @@ button:hover {
 /* Tampilkan D-Pad hanya saat dibuka di HP / layar kecil */
 @media (max-width: 768px) {
   body {
-    justify-content: flex-start;
-    padding-top: 24px;
-    height: auto;
+    justify-content: center; /* Bikin canvas + D-pad pas di tengah layar */
+    padding: 16px 0;
     min-height: 100vh;
+    box-sizing: border-box;
   }
 
   #dpad {
     display: flex;
-    position: fixed;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%);
+    margin-top: 32px; /* Atur jarak antara game dan D-pad (bisa 24px - 40px) */
   }
 
   #scratchpad {
-    touch-action: none; /* Biar layar HP nggak ikut ke-scroll pas coret-coret */
+    touch-action: none;
   }
 }
