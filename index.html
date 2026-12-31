@@ -28,8 +28,11 @@
       <!-- Area Coret-coret -->
       <div id="scratchpadBox">
         <div class="scratch-header">
-          <span>Coret-coret</span>
-          <button class="btn-small" onclick="clearScratchpad()">Hapus</button>
+            <span>Coret-coret</span>
+            <div class="scratch-tools">
+                <button id="eraserBtn" class="btn-icon" onclick="toggleEraser()" title="Penghapus">🧹</button>
+                <button class="btn-icon" onclick="clearScratchpad()" title="Hapus Semua">🗑️</button>
+            </div>
         </div>
         <canvas id="scratchpad" width="220" height="220"></canvas>
       </div>

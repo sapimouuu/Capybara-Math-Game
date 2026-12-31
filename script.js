@@ -208,10 +208,30 @@ function giveUp() {
 const pad = document.getElementById("scratchpad");
 const pCtx = pad.getContext("2d");
 let isDrawing = false;
+let isErasing = false;
 
 pCtx.lineWidth = 2;
 pCtx.lineCap = "round";
 pCtx.strokeStyle = "#2b2d42";
+
+function toggleEraser() {
+  isErasing = !isErasing;
+  const eraserBtn = document.getElementById("eraserBtn");
+
+  if (isErasing) {
+    pCtx.strokeStyle = "#fdfcdc"; // Warna kertas krem
+    pCtx.lineWidth = 14;
+    eraserBtn.innerText = "✏️";   // Ikon pena untuk balik menulis
+    eraserBtn.title = "Pena";
+    eraserBtn.classList.add("active");
+  } else {
+    pCtx.strokeStyle = "#2b2d42"; // Warna pena
+    pCtx.lineWidth = 2;
+    eraserBtn.innerText = "🧹";   // Ikon penghapus
+    eraserBtn.title = "Penghapus";
+    eraserBtn.classList.remove("active");
+  }
+}
 
 function getPadPos(e) {
   const rect = pad.getBoundingClientRect();
