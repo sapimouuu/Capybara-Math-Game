@@ -1,0 +1,149 @@
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #1e1e2e;
+  color: #fff;
+  font-family: monospace;
+}
+
+canvas {
+  border: 4px solid #fff;
+  width: 640px;  /* 320 x 2 */
+  height: 448px; /* 224 x 2 */
+  image-rendering: pixelated;
+  max-width: 95vw;
+  height: auto;
+}
+
+/* Styling Pop-up Kuis Matematika */
+#quizOverlay {
+  display: none; /* Disembunyikan saat game berjalan */
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  align-items: center;
+  justify-content: center;
+}
+
+#quizBox {
+  background: #2b2d42;
+  border: 4px solid #b7e4c7;
+  padding: 24px;
+  text-align: center;
+  width: 280px;
+  border-radius: 8px;
+}
+
+#quizQuestion {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 12px 0;
+  color: #ffe066;
+  white-space: pre-line;
+}
+
+#quizInput {
+  width: 100px;
+  padding: 8px;
+  font-size: 18px;
+  font-family: monospace;
+  text-align: center;
+  margin-bottom: 12px;
+  border: 2px solid #fff;
+  border-radius: 4px;
+}
+
+button {
+  padding: 8px 16px;
+  font-size: 16px;
+  font-family: monospace;
+  background: #52b788;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #40916c;
+}
+
+#quizFeedback {
+  margin-top: 10px;
+  min-height: 20px;
+  font-size: 14px;
+  color: #ffadad;
+}
+
+#quizInput::-webkit-outer-spin-button,
+#quizInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+#quizInput {
+  -moz-appearance: textfield;
+}
+
+/* Container kuis & coret-coret berdampingan */
+#quizContainer {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+#giveUpBtn {
+  background: #e63946;
+}
+#giveUpBtn:hover {
+  background: #c1121f;
+}
+
+/* Area Coret-coret */
+#scratchpadBox {
+  background: #2b2d42;
+  border: 4px solid #b7e4c7;
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scratch-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #6c757d;
+}
+.btn-small:hover {
+  background: #495057;
+}
+
+#scratchpad {
+  background: #fdfcdc; /* Warna kertas krem biar enak dilihat */
+  border: 2px solid #fff;
+  width: 220px;
+  height: 220px;
+  cursor: crosshair;
+  border-radius: 4px;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capybara Math Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <p>Skor: <span id="score">0</span> | Gunakan Tombol Panah / WASD</p>
+  <canvas id="gameCanvas" width="160" height="112"></canvas>
+
+  <!-- Pop-up Kuis Matematika + Coret-coret -->
+  <div id="quizOverlay">
+    <div id="quizContainer">
+      <!-- Kotak Kuis -->
+      <div id="quizBox">
+        <div>Kuis Capybara!</div>
+        <div id="quizQuestion">2 + 3 = ?</div>
+        <input type="number" id="quizInput" placeholder="?" autocomplete="off" />
+        <div class="btn-group">
+          <button onclick="checkAnswer()">Jawab</button>
+          <button id="giveUpBtn" onclick="giveUp()">Nyerah</button>
+        </div>
+        <div id="quizFeedback"></div>
+      </div>
+
+      <!-- Area Coret-coret -->
+      <div id="scratchpadBox">
+        <div class="scratch-header">
+          <span>Coret-coret</span>
+          <button class="btn-small" onclick="clearScratchpad()">Hapus</button>
+        </div>
+        <canvas id="scratchpad" width="220" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
