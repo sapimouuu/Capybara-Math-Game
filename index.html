@@ -9,6 +9,21 @@
 <body>
   <p>Skor: <span id="score">0</span> | Gunakan Tombol Panah / WASD</p>
   <canvas id="gameCanvas" width="160" height="112"></canvas>
+  
+  <!-- Konsol D-Pad khusus HP -->
+  <div id="dpad">
+    <div class="dpad-row">
+      <button class="dpad-btn up" onclick="movePlayer(0, -1)">▲</button>
+    </div>
+    <div class="dpad-row">
+      <button class="dpad-btn left" onclick="movePlayer(-1, 0)">◀</button>
+      <div class="dpad-center">●</div>
+      <button class="dpad-btn right" onclick="movePlayer(1, 0)">▶</button>
+    </div>
+    <div class="dpad-row">
+      <button class="dpad-btn down" onclick="movePlayer(0, 1)">▼</button>
+    </div>
+  </div>
 
   <!-- Pop-up Kuis Matematika + Coret-coret -->
   <div id="quizOverlay">

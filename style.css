@@ -165,3 +165,79 @@ button:hover {
   background: #f4a261;
   border-color: #fff;
 }
+
+/* --- KONSOL D-PAD (Default sembunyi di laptop/PC) --- */
+#dpad {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 24px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dpad-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dpad-btn,
+.dpad-center {
+  width: 52px;
+  height: 52px;
+  background: #3b3d54;
+  color: #111;
+  border: 3px solid #1e1e2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.dpad-center {
+  background: #2f3144;
+  font-size: 18px;
+  color: #111;
+  border-radius: 0;
+}
+
+.dpad-btn {
+  cursor: pointer;
+  touch-action: manipulation; /* Biar respon sentuh di HP cepat & nggak zoom */
+}
+
+.dpad-btn:active {
+  background: #52b788;
+  color: #fff;
+}
+
+/* Rapikan sambungan bentuk tanda plus (+) */
+.dpad-btn.up { border-radius: 8px 8px 0 0; border-bottom: none; }
+.dpad-btn.down { border-radius: 0 0 8px 8px; border-top: none; }
+.dpad-btn.left { border-radius: 8px 0 0 8px; border-right: none; }
+.dpad-btn.right { border-radius: 0 8px 8px 0; border-left: none; }
+
+/* Tampilkan D-Pad hanya saat dibuka di HP / layar kecil */
+@media (max-width: 768px) {
+  body {
+    justify-content: flex-start;
+    padding-top: 24px;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  #dpad {
+    display: flex;
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #scratchpad {
+    touch-action: none; /* Biar layar HP nggak ikut ke-scroll pas coret-coret */
+  }
+}

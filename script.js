@@ -149,13 +149,12 @@ document.getElementById("quizInput").addEventListener("keydown", (e) => {
 });
 
 // Gerakan kapibara
-window.addEventListener("keydown", (e) => {
-  if (isQuizOpen) return; // Kunci gerakan kalau kuis lagi kebuka
+// Fungsi gerak utama (dipakai keyboard & D-Pad HP)
+function movePlayer(dCol, dRow) {
+  if (isQuizOpen) return;
 
-  if (["ArrowUp", "w", "W"].includes(e.key)) player.row--;
-  if (["ArrowDown", "s", "S"].includes(e.key)) player.row++;
-  if (["ArrowLeft", "a", "A"].includes(e.key)) player.col--;
-  if (["ArrowRight", "d", "D"].includes(e.key)) player.col++;
+  player.col += dCol;
+  player.row += dRow;
 
   player.col = Math.max(0, Math.min(cols - 1, player.col));
   player.row = Math.max(0, Math.min(rows - 1, player.row));
@@ -163,6 +162,14 @@ window.addEventListener("keydown", (e) => {
   if (player.col === item.col && player.row === item.row) {
     openQuiz();
   }
+}
+
+// Gerakan kapibara lewat keyboard
+window.addEventListener("keydown", (e) => {
+  if (["ArrowUp", "w", "W"].includes(e.key)) movePlayer(0, -1);
+  if (["ArrowDown", "s", "S"].includes(e.key)) movePlayer(0, 1);
+  if (["ArrowLeft", "a", "A"].includes(e.key)) movePlayer(-1, 0);
+  if (["ArrowRight", "d", "D"].includes(e.key)) movePlayer(1, 0);
 });
 
 function drawBackground() {
@@ -261,3 +268,31 @@ pad.addEventListener("mouseleave", () => (isDrawing = false));
 function clearScratchpad() {
   pCtx.clearRect(0, 0, pad.width, pad.height);
 }
+
+// Dukungan sentuhan jari (HP) di papan coret-coret
+function getTouchPos(e) {
+  const rect = pad.getBoundingClientRect();
+  const touch = e.touches[0];
+  return {
+    x: touch.clientX - rect.left,
+    y: touch.clientY - rect.top
+  };
+}
+
+pad.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  isDrawing = true;
+  const pos = getTouchPos(e);
+  pCtx.beginPath();
+  pCtx.moveTo(pos.x, pos.y);
+}, { passive: false });
+
+pad.addEventListener("touchmove", (e) => {
+  e.preventDefault();
+  if (!isDrawing) return;
+  const pos = getTouchPos(e);
+  pCtx.lineTo(pos.x, pos.y);
+  pCtx.stroke();
+}, { passive: false });
+
+pad.addEventListener("touchend", () => (isDrawing = false));
